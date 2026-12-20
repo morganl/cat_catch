@@ -1,0 +1,38 @@
+[package]
+name = "cat_catch"
+version = "1.0.0"
+description = "cat_catch · 多平台视频下载工具"
+authors = ["karl"]
+edition = "2021"
+rust-version = "1.85"
+build = "forge.rs"
+
+[lib]
+name = "cat_catch_core"
+crate-type = ["staticlib", "cdylib", "rlib"]
+path = "src/core.rs"
+
+[[bin]]
+name = "cat_catch"
+path = "src/entry.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+futures-util = "0.3"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+base64 = "0.22"
+flate2 = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
