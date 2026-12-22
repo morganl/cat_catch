@@ -1,11 +1,6 @@
-# cat_catch · 多平台视频下载工具
+# cat_catch · 
 
 基于 **Tauri 2 + Rust + React** 的桌面视频下载器，项目位置 `D:\dev\cat_catch`。
-
-- **抖音**：沿用 `douyin_dl_tool` 的方案——启动独立配置的无头 Edge，通过 CDP 捕获页面自己请求到的作品详情，取出真实播放地址，再交给 ffmpeg 无损封装（无需 JS 签名，不碰本机浏览器数据）。
-- **其余平台**（哔哩哔哩、YouTube、TikTok、快手、小红书、微博等 1000+ 站点）：由内置 `yt-dlp.exe` 解析与下载，`ffmpeg.exe` 合并为 MP4；支持视频 MP4 / 音频 MP3、画质选择、cookies.txt 与 Edge 登录信息回退（沿用本项目 `download.ps1` 的思路）。
-- **合并工具**：沿用本项目 `merge.ps1` 的逻辑——选择分离的音视频文件（或整个文件夹），自动识别视频轨与纯音频轨并 `-c copy` 无损合并为 `原文件名_合并.mp4`。
-- **界面**：布局参考 `D:\dev\qoder\sausage`（自定义标题栏 + 左侧导航 + 主舞台卡片 + Toast），色调与元素取自 `D:\dev\xw_contest`（`#4d6bfe` 蓝色系、渐变背景、玻璃拟态卡片、宋体标题、胶囊标签）。
 
 ## 目录结构
 
